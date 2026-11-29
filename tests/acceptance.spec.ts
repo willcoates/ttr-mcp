@@ -38,3 +38,25 @@ describe("get-cog-health", () => {
     expect(result.isError).toBe(true);
   });
 });
+
+describe("list-cog-levels", () => {
+  describe("when invoked", async () => {
+    const result = await client.callTool({ name: "list-cog-levels" });
+
+    it("returns an array of all cog levels as structured content", () => {
+      expect(result.structuredContent).toEqual({
+        levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      });
+    });
+
+    it("returns an array of all cogs level as a JSON string in content", () => {
+      expect(result.content).toHaveLength(1);
+      expect(result.content[0].type).toBe("text");
+      const textContent = result.content[0] as TextContent;
+      const decodedContent = JSON.parse(textContent.text);
+      expect(decodedContent).toEqual({
+        levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      });
+    });
+  });
+});

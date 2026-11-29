@@ -28,6 +28,28 @@ function createServer(): McpServer {
     },
   );
 
+  server.registerTool(
+    "list-cog-levels",
+    {
+      description: "Returns an array of all valid cog levels",
+      outputSchema: z.object({
+        levels: z.array(z.int()),
+      }),
+      annotations: { readOnlyHint: true },
+    },
+    () => {
+      const levels = Array.from(
+        { length: MAX_COG_LEVEL - MIN_COG_LEVEL + 1 },
+        (_, i) => MIN_COG_LEVEL + i,
+      );
+      const response = { levels };
+      return Promise.resolve({
+        content: [{ type: "text", text: JSON.stringify(response) }],
+        structuredContent: response,
+      });
+    },
+  );
+
   return server;
 }
 
